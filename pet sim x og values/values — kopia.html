@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mystery Values</title>
+<style>
+* { box-sizing: border-box; font-family: 'Orbitron', sans-serif; margin:0; padding:0; }
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* ===== BODY ===== */
+body, html { height:100%; width:100%; background: radial-gradient(circle at top, #0a0f2c, #050816); color:white; overflow:hidden; }
+
+/* ===== MENU LED FUTURE ===== */
+nav {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 20px 50px;
+  position:fixed;
+  top:0;
+  width:100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 15px #7f9cff55;
+  z-index:1000;
+  border-bottom:2px solid #7f9cff;
+}
+
+nav .logo {
+  font-size:36px;
+  font-weight:700;
+  color:#7f9cff;
+  text-shadow: 0 0 8px #7f9cff, 0 0 16px #ff6fff, 0 0 24px #7f9cffaa;
+  letter-spacing: 2px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  animation: logoGlow 2s infinite alternate;
+}
+
+nav .logo span { font-size:40px; }
+
+@keyframes logoGlow {
+  0% { text-shadow: 0 0 8px #7f9cff, 0 0 16px #ff6fff, 0 0 24px #7f9cffaa; }
+  100% { text-shadow: 0 0 16px #7f9cff, 0 0 32px #ff6fff, 0 0 48px #7f9cffff; }
+}
+
+nav ul {
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+nav ul li {
+  cursor:pointer;
+  font-size:22px;
+  color:#fff;
+  position:relative;
+  padding: 5px 10px;
+  transition:0.3s;
+  text-shadow:0 0 4px #7f9cff,0 0 8px #ff6fff;
+}
+
+nav ul li:hover {
+  color:#7f9cff;
+  text-shadow: 0 0 12px #7f9cff, 0 0 24px #ff6fff, 0 0 32px #ff6fff88;
+}
+
+nav ul li::after {
+  content:'';
+  position:absolute;
+  left:0; bottom:-2px;
+  width:100%; height:3px;
+  background: linear-gradient(90deg, #7f9cff, #ff6fff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+nav ul li:hover::after {
+  transform: scaleX(1);
+}
+
+/* ===== SEKCJE ===== */
+.section { display:none; width:100%; height:100%; flex-direction:column; justify-content:flex-start; align-items:center; padding:120px 30px 30px 30px; overflow-y:auto; }
+#home { display:flex; text-align:center; flex-direction:column; justify-content:center; align-items:center; }
+#home h1 {
+  font-size:60px;
+  background: linear-gradient(90deg, #7f9cff, #ff6fff);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 12px #7f9cff, 0 0 24px #ff6fff;
+  animation: titleGlow 2s infinite alternate;
+  margin-bottom:20px;
+}
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 12px #7f9cff, 0 0 24px #ff6fff; }
+  100% { text-shadow: 0 0 24px #7f9cff, 0 0 48px #ff6fff; }
+}
+
+#home button { padding:18px 40px; font-size:20px; border:none; border-radius:18px; cursor:pointer; background: linear-gradient(135deg,#7f9cff,#ff6fff); color:white; transition:0.25s; text-shadow:0 0 6px #fff;}
+#home button:hover { transform: scale(1.05); box-shadow:0 0 20px #7f9cff,0 0 40px #ff6fff; }
+
+/* ===== HUGE GRID ===== */
+.container { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:20px; width:100%; }
+.card { background: rgba(255,255,255,0.07); border-radius:16px; padding:15px; transition:0.25s; text-align:center; }
+.card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.12); }
+.card img { width:100%; height:140px; object-fit:contain; }
+.card h3 { margin:10px 0 6px; font-size:16px; text-shadow:0 0 4px #7f9cff; }
+.info { font-size:14px; opacity:0.9; color:#7f9cff; text-shadow:0 0 4px #ff6fff; }
+</style>
+</head>
+<body>
+
+<!-- MENU -->
+<nav>
+  <div class="logo"><span>🌌</span>MYSTERY VALUES</div>
+  <ul>
+    <li onclick="showSection('home')">🏠 Home</li>
+    <li onclick="showSection('huges')">🪐 Huge Pets</li>
+    <li onclick="showSection('info')">💡 Info</li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section" style="display:flex;">
+  <h1>Welcome to Mystery Values!</h1>
+  <button onclick="showSection('huges')">Huge Pets</button>
+</div>
+
+<!-- HUGE PETS -->
+<div id="huges" class="section">
+  <div class="container" id="huges-container"></div>
+</div>
+
+<!-- INFO SEKCJA -->
+<div id="info" class="section">
+  <h1 style="margin-bottom:20px;">💡 Info</h1>
+  <p style="color:#7f9cff;">join community discord https://discord.gg/mysterygames
+value list owner:phoenix77.7
+discord contact:phoenix77.7.</p>
+</div>
+
+<script>
+// ===== DANE HUGE PETÓW =====
+const pets = [
+  { name: "Huge Sage Axolotl", value: "700m", demand: "9/10" },
+  { name: "Huge Avenging Griffin", value: "500m", demand: "8/10" },
+  { name: "Huge Evil Agony", value: "N/A", demand: "9/10" },
+  { name: "Huge Evil Imp", value: "N/A", demand: "8/10" },
+  { name: "Huge Turtle", value: "N/A", demand: "8/10" },
+  { name: "Huge Cartoon Cat", value: "N/A", demand: "8/10" },
+  { name: "Huge Enchanted Cat", value: "N/A", demand: "8/10" },
+  { name: "Huge Nyan Cat", value: "N/A", demand: "7/10" },
+  { name: "Huge Mushroom King", value: "N/A", demand: "7/10" },
+  { name: "Huge Unicorn", value: "N/A", demand: "8/10" },
+  { name: "Huge Water Zebra", value: "N/A", demand: "8/10" },
+  { name: "Huge Nightmare Cyclops", value: "N/A", demand: "8/10" },
+  { name: "Huge Strawberry Corgi", value: "N/A", demand: "7/10" },
+  { name: "Huge Rave Butterfly", value: "N/A", demand: "6/10" },
+  { name: "Huge DiscoBall Dragon", value: "N/A", demand: "7/10" },
+  { name: "Huge Naughty Dominus", value: "N/A", demand: "6/10" },
+  { name: "Huge Propeller Cat", value: "N/A", demand: "7/10" },
+  { name: "Huge 404 Demon", value: "N/A", demand: "8/10" },
+  { name: "Huge Shadow Dominus", value: "N/A", demand: "9/10" },
+  { name: "Huge Hell Rock", value: "N/A", demand: "8/10" },
+  { name: "Huge Forest Wyvern", value: "N/A", demand: "6/10" },
+  { name: "Huge Festive Cat", value: "N/A", demand: "7/10" },
+  { name: "Huge Santa Paws", value: "N/A", demand: "9/10" },
+  { name: "Huge Grinch Cat", value: "N/A", demand: "7/10" },
+  { name: "Huge Pumpkin Cat", value: "N/A", demand: "8/10" },
+  { name: "Huge Abomination", value: "N/A", demand: "7/10" },
+  { name: "Huge Pumpkin Scarecrow", value: "N/A", demand: "9/10" },
+  { name: "Huge Wicked Angelus", value: "N/A", demand: "N/A" },
+  { name: "Huge Dragon", value: "N/A", demand: "8/10" },
+  { name: "Huge Dog", value: "N/A", demand: "7/10" },
+  { name: "Huge Cat", value: "N/A", demand: "9/10" },
+  { name: "Huge Pegasus", value: "N/A", demand: "10/10" }
+];
+
+// ===== FUNKCJE =====
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+  const section = document.getElementById(id);
+  section.style.display = 'flex';
+  section.scrollTop = 0;
+  if(id === 'huges') renderPets();
+}
+
+function renderPets() {
+  const container = document.getElementById("huges-container");
+  container.innerHTML = "";
+  pets.forEach(pet => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const imgName = pet.name.replaceAll(" ", "_").toLowerCase();
+    card.innerHTML = `
+      <img src="images/${imgName}.png" onerror="this.src='https://via.placeholder.com/200x140?text=HUGE'">
+      <h3>${pet.name}</h3>
+      <div class="info">Value: ${pet.value}</div>
+      <div class="info">Demand: ${pet.demand}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ==== STARTOWO pokaż home ====
+showSection('home');
+</script>
+</body>
+</html>
